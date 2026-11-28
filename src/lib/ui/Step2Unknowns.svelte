@@ -127,8 +127,11 @@
     <button onclick={loadSpots}>Load GrainAtlas spots…</button>
   </div>
   {#if project.grainatlas}
-    <div class="toolbar-line hint">
-      GrainAtlas: {countText(placed, 'spot')} from {project.grainatlas.file}
+    <div class="toolbar-line hint grainatlas-import">
+      <span class="grainatlas-file" title={project.grainatlas.file}
+        >GrainAtlas: {countText(placed, 'spot')} from {project.grainatlas
+          .file}</span
+      >
       <button
         onclick={() =>
           edit((p) => {

@@ -1817,3 +1817,16 @@ dialog p {
 .catalogue-name .commit-cell input[aria-invalid='true'] {
   color: var(--error);
 }
+
+/* Keep long import names beside their action without widening the wizard. */
+.grainatlas-import .grainatlas-file {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.grainatlas-import {
+  flex-wrap: nowrap;
+}
+.grainatlas-import > button {
+  flex: none;
+}
