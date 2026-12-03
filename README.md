@@ -1,6 +1,69 @@
-# bracketeer
+<p align="center"><img src="src-tauri/assets-icon.svg" width="112" alt=""></p>
+<h1 align="center">bracketeer</h1>
+<p align="center">Plan standard-bracketed LA-ICP-MS runs and export the exact Qtegra sheet</p>
+<p align="center">
+  <a href="https://github.com/duserzym/bracketeer/releases/latest">Download</a> ·
+  <a href="https://duserzym.github.io/bracketeer/">Manual</a> ·
+  <a href="https://github.com/duserzym/upblab">UPb Lab</a> ·
+  <a href="https://github.com/duserzym/grainatlas">GrainAtlas</a> ·
+  <a href="https://github.com/duserzym/UPbRPy">UPbRPy</a>
+</p>
 
-bracketeer turns unknowns and standard spot ranges into a standard-bracketed LA-ICP-MS run sequence for the Thermo Qtegra LabBook. You can edit the rows, share standard pools across sessions, save a project, and export `.xls` (BIFF8, the default), `.xlsx`, CSV or Qtegra clipboard text. It runs offline as a Windows executable, a Mac app or a single HTML file.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/mineral-1440x900-dark.webp">
+  <img src="docs/images/mineral-1440x900-light.webp" width="100%" alt="Mineral selection and standard groups in the run wizard">
+</picture>
+
+bracketeer turns unknown and standard spot ranges into a checked run sequence for
+the Thermo Qtegra LabBook. Design brackets before placing standards, or plan from
+the spots already on the mount. Keep used spots and rotation consistent across
+sessions, review the rows, then export `.xls` or copy directly into Qtegra.
+It runs offline as a Windows executable, a macOS app or one HTML file.
+
+The [manual](https://duserzym.github.io/bracketeer/) documents **0.1.4**.
+
+
+## Features
+
+### Choose standards for each mineral
+
+Primary and secondary standards belong to a mineral group; reference glasses are
+shared. Add another mineral without maintaining a separate experiment file.
+
+![Two mineral groups in one run](docs/screenshots/wizard-1440-1-two-minerals.png)
+
+### Read the budget before placing spots
+
+Chunk target, Chunk count and Auto from budget cover design-first and
+already-spotted mounts. Formula counts, used spots, spare supply and automatic
+ranges stay visible together.
+
+![Needed counts and automatic ranges](docs/screenshots/wizard-1440-3-design.png)
+
+### Check and export the run
+
+Generate balanced chunks, inspect duplicate or missing positions, compare with
+GrainAtlas spots, and edit rows before exporting the 13-column Qtegra sheet.
+Fixed sessions preserve earlier runs and reserve their used standard spots.
+
+## Install
+
+Download [the latest release](https://github.com/duserzym/bracketeer/releases/latest):
+[macOS 0.1.4 DMG](https://github.com/duserzym/bracketeer/releases/download/v0.1.4/bracketeer_0.1.4_aarch64.dmg),
+[Windows executable](https://github.com/duserzym/bracketeer/releases/latest/download/bracketeer.exe), or
+[offline HTML](https://github.com/duserzym/bracketeer/releases/latest/download/bracketeer.html).
+Drag the macOS app to Applications; use **Privacy & Security → Open Anyway** if
+first launch is blocked. The Windows executable needs no installer; open the
+HTML file in a current desktop browser. See [setup](https://duserzym.github.io/bracketeer/install.html).
+
+## Manual development
+
+`make site` validates and assembles the manual into ignored `build/site/` using
+Python 3.11+ only. Pages uses the manually dispatched `.github/workflows/pages.yml`;
+the owner must first select **GitHub Actions** as the Pages source.
+Internal design notes are excluded from the published artifact.
+Refresh screenshots with `make web && node scripts/docs_screenshots.mjs`
+(Playwright Chromium and Python with Pillow required).
 
 ## At the instrument in four steps
 

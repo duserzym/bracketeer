@@ -76,3 +76,7 @@ clean-build:
 	@if [ -f $(WIN_EXE) ] && ! cmp -s $(WIN_EXE) dist/windows/bracketeer.exe; then mkdir -p dist/windows && cp $(WIN_EXE) dist/windows/bracketeer.exe && echo "Kept the Windows build as dist/windows/bracketeer.exe"; fi
 	rm -rf ./src-tauri/target
 	@df -h / | awk 'NR==2 {print "Free on /: " $$4 " (after)"}'
+
+.PHONY: site
+site:
+	python3 scripts/docs_site.py

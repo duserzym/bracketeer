@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="bracketeer user manual: install, workflow and reference."
+    />
+    <title>Recipe and sessions · bracketeer</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="manual.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="index.html"
+        ><img src="icon.svg" width="42" height="42" alt="" />bracketeer</a
+      ><label
+        >Theme
+        <select id="theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="system">System</option>
+        </select></label
+      >
+    </header>
+    <div class="layout">
+      <nav aria-label="Manual">
+        <a href="index.html">Overview</a
+        ><a href="install.html">Install and update</a
+        ><a href="workflow.html">Four-step workflow</a
+        ><a href="recipe.html" aria-current="page">Recipe and sessions</a
+        ><a href="ablation-station.html">Ablation Station</a>
+      </nav>
+      <main id="main">
+        <p class="version">Manual for bracketeer 0.1.4</p>
+        <h1>Recipe and sessions</h1>
+        <p class="lede">
+          Design brackets first, or budget from spots already on the mount.
+        </p>
+        <h2>Choose a chunking mode</h2>
+        <table>
+          <tr>
+            <th>Mode</th>
+            <th>Use it when</th>
+          </tr>
+          <tr>
+            <td>Chunk target (default 18)</td>
+            <td>
+              Designing the run before placing standard spots; chunks are
+              balanced around the target.
+            </td>
+          </tr>
+          <tr>
+            <td>Chunk count</td>
+            <td>You need a specified number of chunks per session.</td>
+          </tr>
+          <tr>
+            <td>Auto from budget</td>
+            <td>
+              Standard spots are already placed; planned sessions share the
+              available supply within their mineral group.
+            </td>
+          </tr>
+        </table>
+        <p>
+          Chunks differ by at most one unknown, with larger chunks first. By
+          default a chunk can cross sample boundaries. Enable Bracket at sample
+          boundaries to chunk samples independently.
+        </p>
+        <h2>Default bracket pattern</h2>
+        <ol>
+          <li>Opening: NIST612 × 3, NIST610 × 3, primary × 2.</li>
+          <li>
+            After every unknown chunk, including the last: rotating secondary
+            pairs, then primary × 2.
+          </li>
+          <li>
+            With at least two chunks, mid references go before the secondary
+            pairs in bracket floor((k + 1) / 2): NIST610 × 3, NIST612 × 3.
+          </li>
+          <li>Closing after the last bracket: NIST612 × 3, NIST610 × 3.</li>
+        </ol>
+        <p>
+          In target/count modes, choose rotating pairs or each secondary's Every
+          / Odd / Even cadence. Opening bracket adds a full bracket after
+          opening references and is bracket 1 for cadence. These two options are
+          unavailable in budget mode.
+        </p>
+        <h2>Pools and numbering</h2>
+        <p>
+          Standards draw ascending positions across all their ranges, skipping
+          used and spare spots. The count formula shows how many are needed.
+          Auto numbering is opt-in; hand values stay. In design modes the final
+          automatic standard End fills to needed plus spare; budget mode keeps
+          entered ranges.
+        </p>
+        <h2>Several sessions</h2>
+        <p>
+          Save project writes a .bracketeer.json file with the recipe, standards
+          and sessions. Generate plans open sessions together. Imported or Mark
+          as run sessions are fixed: they are never regenerated and their
+          standard positions count as used. Rotation continues across planned
+          sessions; Mark as run advances it past the last pair. Unlock makes a
+          fixed session editable.
+        </p>
+        <p>
+          Start another session fixes the current session and adds the next. +
+          Session adds another planned session. Reference pools are shared
+          across minerals; primary and secondary budgets belong to each group.
+        </p>
+        <h2>Warnings after hand edits</h2>
+        <p>
+          Check exhausted pools, duplicate positions within or across sessions,
+          standards outside their pools or on used positions, and unknowns
+          outside sample ranges. Warnings name affected rows. Saving a project
+          preserves your edits; theme and layout stay on the computer.
+        </p>
+      </main>
+    </div>
+    <footer>
+      <a href="https://github.com/duserzym/bracketeer">Repository</a> ·
+      <a href="https://github.com/duserzym/upblab">UPb Lab</a> · MIT license
+    </footer>
+    <script src="manual.js"></script>
+  </body>
+</html>

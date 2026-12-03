@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="bracketeer user manual: install, workflow and reference."
+    />
+    <title>Install and update · bracketeer</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="manual.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="index.html"
+        ><img src="icon.svg" width="42" height="42" alt="" />bracketeer</a
+      ><label
+        >Theme
+        <select id="theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="system">System</option>
+        </select></label
+      >
+    </header>
+    <div class="layout">
+      <nav aria-label="Manual">
+        <a href="index.html">Overview</a
+        ><a href="install.html" aria-current="page">Install and update</a
+        ><a href="workflow.html">Four-step workflow</a
+        ><a href="recipe.html">Recipe and sessions</a
+        ><a href="ablation-station.html">Ablation Station</a>
+      </nav>
+      <main id="main">
+        <p class="version">Manual for bracketeer 0.1.4</p>
+        <h1>Install and update</h1>
+        <p class="lede">
+          Choose the desktop app or keep a single offline file at the
+          instrument.
+        </p>
+        <table>
+          <tr>
+            <th>Platform</th>
+            <th>Download and launch</th>
+          </tr>
+          <tr>
+            <td>macOS Apple silicon</td>
+            <td>
+              <a
+                href="https://github.com/duserzym/bracketeer/releases/download/v0.1.4/bracketeer_0.1.4_aarch64.dmg"
+                >bracketeer 0.1.4 DMG</a
+              >; drag the app to Applications.
+            </td>
+          </tr>
+          <tr>
+            <td>Windows</td>
+            <td>
+              <a
+                href="https://github.com/duserzym/bracketeer/releases/latest/download/bracketeer.exe"
+                >Portable executable</a
+              >; double-click it. Keep the WebView2 runtime installed.
+            </td>
+          </tr>
+          <tr>
+            <td>Offline browser</td>
+            <td>
+              <a
+                href="https://github.com/duserzym/bracketeer/releases/latest/download/bracketeer.html"
+                >bracketeer.html</a
+              >; open it in Edge or a current desktop browser.
+            </td>
+          </tr>
+        </table>
+        <p>
+          The
+          <a href="https://github.com/duserzym/bracketeer/releases/latest"
+            >latest release page</a
+          >
+          lists all available assets. The macOS filename includes its version;
+          the Windows and HTML names are stable.
+        </p>
+        <h2>First launch</h2>
+        <p>
+          If macOS blocks opening, use System Settings → Privacy &amp; Security
+          → Open Anyway after the first attempt. Windows may show an
+          unsigned-app prompt. Keep a saved project file when moving between
+          computers; browser autosave stays in that browser.
+        </p>
+        <h2>In-app updates</h2>
+        <p>
+          Click the bottom-right version chip to open Updates, then
+          <strong>Check now</strong>. Choose Stable or Beta, and control
+          automatic downloads. When ready, save your project and choose
+          <strong>Restart to update</strong>. Installed copies support in-place
+          updates; replace a portable executable by hand. The browser build
+          links to releases; download a new HTML file to update it.
+        </p>
+        <h2>Build from source</h2>
+        <pre><code>make setup
+make web       # dist/bracketeer.html
+make mac-app   # requires Rust, Tauri 2 and macOS tools
+make windows   # cross-build tools required</code></pre>
+        <p>
+          Use Node 22.18+ or 24+ and pnpm 10. See the repository README for
+          developer checks and packaging. Build this manual with
+          <code>make site</code>.
+        </p>
+      </main>
+    </div>
+    <footer>
+      <a href="https://github.com/duserzym/bracketeer">Repository</a> ·
+      <a href="https://github.com/duserzym/upblab">UPb Lab</a> · MIT license
+    </footer>
+    <script src="manual.js"></script>
+  </body>
+</html>

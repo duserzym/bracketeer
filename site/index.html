@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="bracketeer user manual: install, workflow and reference."
+    />
+    <title>Overview · bracketeer</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="manual.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="index.html"
+        ><img src="icon.svg" width="42" height="42" alt="" />bracketeer</a
+      ><label
+        >Theme
+        <select id="theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="system">System</option>
+        </select></label
+      >
+    </header>
+    <div class="layout">
+      <nav aria-label="Manual">
+        <a href="index.html" aria-current="page">Overview</a
+        ><a href="install.html">Install and update</a
+        ><a href="workflow.html">Four-step workflow</a
+        ><a href="recipe.html">Recipe and sessions</a
+        ><a href="ablation-station.html">Ablation Station</a>
+      </nav>
+      <main id="main">
+        <p class="version">Manual for bracketeer 0.1.4</p>
+        <h1>Overview</h1>
+        <p class="lede">
+          Build a standard-bracketed LA-ICP-MS sequence for the Thermo Qtegra
+          LabBook.
+        </p>
+        <p>
+          Choose a mineral, enter unknown spot ranges, set the bracket recipe,
+          then generate and review the run. bracketeer shares standard pools
+          across sessions, checks positions and exports the exact Qtegra sheet.
+          It runs offline on Windows, macOS or from one HTML file.
+        </p>
+        <div class="actions">
+          <a
+            class="button"
+            href="https://github.com/duserzym/bracketeer/releases/latest"
+            >Download</a
+          ><a class="button" href="workflow.html"
+            >Start the four-step workflow</a
+          >
+        </div>
+        <figure>
+          <picture
+            ><source
+              media="(prefers-color-scheme: dark)"
+              srcset="images/mineral-1440x900-dark.webp" />
+            <img
+              src="images/mineral-1440x900-light.webp"
+              width="1440"
+              height="900"
+              loading="lazy"
+              alt="Choose a mineral and its standards"
+          /></picture>
+          <figcaption>
+            Mineral selection in the four-step wizard. Illustrations show an
+            earlier wizard build; the instructions follow 0.1.4.
+          </figcaption>
+        </figure>
+        <h2>At the instrument</h2>
+        <ol>
+          <li>
+            <strong>Mineral:</strong> choose primary, secondary and reference
+            standards.
+          </li>
+          <li>
+            <strong>Unknowns:</strong> enter names, tags and inclusive spot
+            ranges.
+          </li>
+          <li>
+            <strong>Bracketing:</strong> choose a design or plan from placed
+            supply.
+          </li>
+          <li>
+            <strong>Review:</strong> resolve warnings and export .xls or copy
+            for Qtegra.
+          </li>
+        </ol>
+        <p>
+          Use GrainAtlas to place spots, then load its spot list to compare
+          positions. bracketeer plans sequence rows; Qtegra controls the
+          instrument.
+        </p>
+      </main>
+    </div>
+    <footer>
+      <a href="https://github.com/duserzym/bracketeer">Repository</a> ·
+      <a href="https://github.com/duserzym/upblab">UPb Lab</a> · MIT license
+    </footer>
+    <script src="manual.js"></script>
+  </body>
+</html>
