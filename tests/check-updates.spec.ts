@@ -31,10 +31,19 @@ test('idle button has a stable accessible name and no badge', async ({
 }) => {
   await page.goto('/?update-preview=idle');
   await expect(button(page)).toHaveAccessibleName('Check for updates');
-  await expect(button(page)).toHaveAttribute('title', /^Check for updates/);
+  await expect(button(page)).toHaveAttribute(
+    'title',
+    `bracketeer v${APP_VERSION} · Check for updates and open update actions · Current version: v${APP_VERSION}`,
+  );
   await expect(button(page)).not.toHaveAttribute('data-badge', 'true');
   await expect(popover(page)).not.toBeVisible();
-  await expect(page.getByTestId('version-chip')).toBeVisible();
+  await expect(button(page)).toHaveText(`v${APP_VERSION}`);
+  // One version/update control remains in the header.
+  await expect(
+    page
+      .getByTestId('topbar')
+      .getByRole('button', { name: `v${APP_VERSION}`, exact: true }),
+  ).toHaveCount(0);
 });
 
 for (const [scenario, text, badge] of [
@@ -142,7 +151,8 @@ test('opening during a download keeps its progress and settings opens the shared
 
 test('available actions respect automatic downloads', async ({ page }) => {
   await page.goto('/?update-preview=available');
-  await page.getByTestId('version-chip').click();
+  await button(page).click();
+  await popover(page).getByRole('button', { name: 'Update settings…' }).click();
   const panel = page.getByTestId('updates-panel');
   await panel.getByLabel('Download updates automatically').check();
   await panel.getByRole('button', { name: 'Close', exact: true }).click();
@@ -165,9 +175,8 @@ for (const viewport of [
     await page.setViewportSize(viewport);
     await page.goto('/?update-preview=idle');
     await fits(button(page), page);
-    const chip = page.getByTestId('version-chip');
-    await fits(chip, page);
-    await expect(chip).toHaveText(`v${APP_VERSION}`);
+    await expect(button(page)).toHaveText(`v${APP_VERSION}`);
+    const idleWidth = (await button(page).boundingBox())!.width;
     await expect(page.getByTestId('topbar')).toContainText(`v${APP_VERSION}`);
     const screenshot =
       process.env.SCREENSHOTS === '1' &&
@@ -178,15 +187,28 @@ for (const viewport of [
       await mkdir(shotDir, { recursive: true });
       await page.screenshot({ path: join(shotDir, 'check-updates-idle.png') });
     }
+    for (const state of [
+      'checking',
+      'downloading',
+      'ready',
+      'error',
+      'none',
+      'unsupported',
+    ]) {
+      await page.goto(`/?update-preview=${state}`);
+      await expect(button(page)).toHaveText(`v${APP_VERSION}`);
+      await fits(button(page), page);
+      expect((await button(page).boundingBox())!.width).toBe(idleWidth);
+    }
     await page.goto('/?update-preview=available');
     await button(page).click();
     await expect(popover(page)).toContainText('Update available: v0.2.0');
     await fits(button(page), page);
     await fits(popover(page), page);
+    expect((await button(page).boundingBox())!.width).toBe(idleWidth);
     // All top-bar controls share one line, including the last Menu button.
     const center = (await button(page).boundingBox())!;
     for (const locator of [
-      page.getByTestId('version-chip'),
       page.getByRole('radiogroup', { name: 'Theme', exact: true }),
       page.locator('.menu-wrap > button'),
       page.locator('.step-bar'),

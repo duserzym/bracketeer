@@ -72,13 +72,14 @@
   data-badge={view.badge ? 'true' : undefined}
   data-busy={view.busy ? 'true' : undefined}
   aria-label="Check for updates"
-  title={`Check for updates · v${updater.version} · ${view.text}`}
+  title={`bracketeer v${updater.version} · Check for updates and open update actions · ${view.text}`}
   aria-haspopup="dialog"
   aria-expanded={expanded}
   aria-controls="check-updates-popover"
   popovertarget="check-updates-popover"
   onclick={toggle}
 >
+  <span>v{updater.version}</span>
   <svg
     class:rotating={view.busy}
     width="18"
@@ -184,13 +185,20 @@
   }
   .check-updates {
     position: relative;
-    flex: 0 0 28px;
-    width: 28px;
+    /* Only the running version sets the width; state indicators never resize it. */
+    flex: 0 0 auto;
     height: 28px;
-    padding: 4px;
+    padding: 4px 8px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .check-updates svg {
+    flex: 0 0 18px;
   }
   .dot {
     position: absolute;

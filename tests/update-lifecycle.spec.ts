@@ -142,7 +142,7 @@ test('automatic download shows ready notes in both surfaces', async ({
   await page.clock.install();
   await desktop(page, { prefs: { autoDownload: true } });
   await page.goto('/');
-  await expect(page.getByTestId('version-chip')).toHaveText('v0.1.0');
+  await expect(page.getByTestId('check-updates')).toHaveText('v0.1.0');
   await expect
     .poll(async () =>
       (await nativeState(page)).calls.some(
@@ -155,7 +155,11 @@ test('automatic download shows ready notes in both surfaces', async ({
     'data-badge',
     'true',
   );
-  await page.getByTestId('version-chip').click();
+  await page.getByTestId('check-updates').click();
+  await page
+    .getByTestId('check-updates-popover')
+    .getByRole('button', { name: 'Update settings…' })
+    .click();
   const panel = page.getByTestId('updates-panel');
   await expect(panel).toContainText('v0.2.0 is ready');
   await expect(panel).toContainText('Print sheets fit A4 and Letter.');
@@ -190,7 +194,7 @@ for (const saved of [true, false]) {
     await page.keyboard.press('Escape');
     await expect(card).not.toBeVisible();
     await page.reload();
-    await expect(page.getByTestId('version-chip')).toHaveText('v9.9.9');
+    await expect(page.getByTestId('check-updates')).toHaveText('v9.9.9');
     await expect(card).not.toBeVisible();
     await page.getByTestId('check-updates').click();
     await page.getByRole('button', { name: "What's new", exact: true }).click();

@@ -1,7 +1,6 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import { SvelteSet } from 'svelte/reactivity';
-  import VersionChip from './lib/updates/VersionChip.svelte';
   import CheckUpdatesButton from './lib/updates/CheckUpdatesButton.svelte';
   import UpdatesPanel from './lib/updates/UpdatesPanel.svelte';
   import { startScheduler } from './lib/updates/updater.svelte';
@@ -1096,7 +1095,6 @@
         ]}
       />
       <CheckUpdatesButton onopen={() => updatesPanel.open()} />
-      <VersionChip onopen={() => updatesPanel.open()} />
       <div class="menu-wrap">
         <IconButton
           icon="more"
@@ -1320,3 +1318,14 @@
     >
   </div>
 </dialog>
+
+<style>
+  .wizard-footer > button:not(.blocking-message) {
+    flex-shrink: 0;
+  }
+  .wizard-footer .blocking-message {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+</style>

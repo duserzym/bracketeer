@@ -17,17 +17,25 @@ async function fits(locator: Locator, page: Page) {
   expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
   expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
 }
+async function openUpdates(page: Page) {
+  await page.getByTestId('check-updates').click();
+  await page
+    .getByTestId('check-updates-popover')
+    .getByRole('button', { name: 'Update settings…' })
+    .click();
+}
 async function footerFits(page: Page) {
-  await fits(page.getByTestId('version-chip'), page);
+  await fits(page.getByTestId('check-updates'), page);
   // The wizard intentionally omits Back on step 1 and Next on step 4.
   for (const button of await page.locator('.wizard-footer > button').all()) {
     await fits(button, page);
   }
   expect(
-    (await page.getByTestId('version-chip').boundingBox())!.width,
+    (await page.getByTestId('check-updates').boundingBox())!.width,
   ).toBeLessThanOrEqual(220);
 }
 for (const viewport of [
+  { width: 1512, height: 982 },
   { width: 1440, height: 900 },
   { width: 1280, height: 800 },
 ]) {
@@ -42,8 +50,8 @@ for (const viewport of [
         theme,
       );
       await page.goto('/?update-preview=ready');
-      const chip = page.getByTestId('version-chip');
-      await expect(chip).toHaveText(`v${APP_VERSION}`);
+      const updateButton = page.getByTestId('check-updates');
+      await expect(updateButton).toHaveText(`v${APP_VERSION}`);
       await footerFits(page);
       await page
         .getByRole('button', { name: 'Open example', exact: true })
@@ -88,7 +96,7 @@ for (const viewport of [
           path: `docs/screenshots/synthetic-updates-ready-${suffix}`,
         });
       }
-      await chip.click();
+      await openUpdates(page);
       const panel = page.getByTestId('updates-panel');
       await expect(panel).toHaveJSProperty('open', true);
       await expect(panel).toContainText('v0.2.0 is ready');
@@ -103,9 +111,9 @@ for (const viewport of [
       await panel.getByRole('button', { name: 'Close', exact: true }).click();
       await expect(panel).not.toBeVisible();
       await page.goto('/?update-preview=available');
-      await expect(chip).toHaveText(`v${APP_VERSION}`);
+      await expect(updateButton).toHaveText(`v${APP_VERSION}`);
       await page.goto('/?update-preview=none');
-      await expect(chip).toHaveText(`v${APP_VERSION}`);
+      await expect(updateButton).toHaveText(`v${APP_VERSION}`);
     });
   }
 }
@@ -120,10 +128,10 @@ for (const [state, panelText] of [
 ] as const) {
   test(`preview ${state}`, async ({ page }) => {
     await page.goto(`/?update-preview=${state}`);
-    await expect(page.getByTestId('version-chip')).toHaveText(
+    await expect(page.getByTestId('check-updates')).toHaveText(
       `v${APP_VERSION}`,
     );
-    await page.getByTestId('version-chip').click();
+    await openUpdates(page);
     await expect(page.getByTestId('updates-panel')).toContainText(panelText);
     if (state === 'error') {
       const details = page.getByTestId('updates-panel').locator('.details');
@@ -143,15 +151,15 @@ for (const [state, panelText] of [
 }
 test('browser version and persisted update preferences', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByTestId('version-chip')).toHaveText(`v${APP_VERSION}`);
-  await page.getByTestId('version-chip').click();
+  await expect(page.getByTestId('check-updates')).toHaveText(`v${APP_VERSION}`);
+  await openUpdates(page);
   const panel = page.getByTestId('updates-panel');
   await expect(panel).toContainText('Updates come with the desktop app.');
   await expect(panel.getByRole('button', { name: 'Check now' })).toBeDisabled();
   await panel.getByLabel('Download updates automatically').uncheck();
   await expect(panel.getByLabel('Channel')).toHaveCount(0);
   await page.reload();
-  await page.getByTestId('version-chip').click();
+  await openUpdates(page);
   await expect(
     panel.getByLabel('Download updates automatically'),
   ).not.toBeChecked();
@@ -173,7 +181,7 @@ test('a stored beta preference migrates silently to stable', async ({
       );
   });
   await page.goto('/');
-  await page.getByTestId('version-chip').click();
+  await openUpdates(page);
   const panel = page.getByTestId('updates-panel');
   await expect(panel.getByLabel('Channel')).toHaveCount(0);
   await expect(
@@ -227,7 +235,7 @@ test('first install records its version and shows no automatic card', async ({
   page,
 }) => {
   await page.goto('/');
-  await expect(page.getByTestId('version-chip')).toHaveText(`v${APP_VERSION}`);
+  await expect(page.getByTestId('check-updates')).toHaveText(`v${APP_VERSION}`);
   await expect(page.getByTestId('whats-new')).not.toBeVisible();
   expect(
     await page.evaluate(
