@@ -13,7 +13,9 @@
   let mode = 'light';
   try {
     mode = localStorage.getItem(key) || mode;
-  } catch {}
+  } catch {
+    // Use the light default when browser storage is unavailable.
+  }
   if (!['light', 'dark', 'system'].includes(mode)) mode = 'light';
   select.value = mode;
   apply(mode);
@@ -21,7 +23,9 @@
     mode = select.value;
     try {
       localStorage.setItem(key, mode);
-    } catch {}
+    } catch {
+      // Apply the selected theme even when it cannot be saved.
+    }
     apply(mode);
   });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () =>

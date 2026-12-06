@@ -20,8 +20,7 @@ the spots already on the mount. Keep used spots and rotation consistent across
 sessions, review the rows, then export `.xls` or copy directly into Qtegra.
 It runs offline as a Windows executable, a macOS app or one HTML file.
 
-The [manual](https://duserzym.github.io/bracketeer/) documents **0.1.4**.
-
+The [manual](https://duserzym.github.io/bracketeer/) documents **0.1.5**.
 
 ## Features
 
@@ -49,7 +48,7 @@ Fixed sessions preserve earlier runs and reserve their used standard spots.
 ## Install
 
 Download [the latest release](https://github.com/duserzym/bracketeer/releases/latest):
-[macOS 0.1.4 DMG](https://github.com/duserzym/bracketeer/releases/download/v0.1.4/bracketeer_0.1.4_aarch64.dmg),
+[macOS 0.1.5 DMG](https://github.com/duserzym/bracketeer/releases/download/v0.1.5/bracketeer_0.1.5_aarch64.dmg),
 [Windows executable](https://github.com/duserzym/bracketeer/releases/latest/download/bracketeer.exe), or
 [offline HTML](https://github.com/duserzym/bracketeer/releases/latest/download/bracketeer.html).
 Drag the macOS app to Applications; use **Privacy & Security → Open Anyway** if
