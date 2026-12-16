@@ -32,6 +32,10 @@ each milestone as a separate prompt; do only that milestone.
 - Finish with a short final message: what you did, what is not done, any
   doubt about the spec, and the output of the last `make test`.
 
+- **CI stays quiet.** Workflows run on `v*` tags, `workflow_dispatch`,
+  and a push to `main` that changes `release-notes/`. Never add
+  pull-request triggers. Ordinary pushes stay quiet.
+
 ## Stack
 
 - pnpm, Svelte 5 (runes), TypeScript (strict), Vite, Vitest, Playwright,

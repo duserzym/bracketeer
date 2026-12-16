@@ -16,6 +16,7 @@ test: check
 	$(MAKE) e2e
 
 check:
+	node scripts/check-version.mjs
 	pnpm format:check
 	pnpm lint
 	pnpm check

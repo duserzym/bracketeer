@@ -128,15 +128,12 @@ every repository; the last section is the part specific to this one.
   match them.
 - Signing key: `~/.tauri/bracketeer-updater.key`; setup script
   `scripts/setup-updater.mjs` (Node 22 and `cargo tauri` 2, run from the repository root).
-- Release workflow (disabled on GitHub until `TAURI_SIGNING_PRIVATE_KEY` is set): `.github/workflows/release.yml` (macOS arm64 `.app` and
-  `.dmg`, Windows NSIS installer, plus the portable `bracketeer-portable.exe`
-  for the instrument PC). The release is a draft; publish it on GitHub and the
-  updater endpoint starts serving it. A manual run keeps the files as workflow
-  artifacts.
-- Windows: only a copy installed with the installer can update itself. The
-  portable exe shows the version, skips scheduled checks, and offers **Check now**;
-  when an update is available it shows "Update available" and offers the download page instead (the app knows it is portable when no `uninstall.exe`
-  sits next to it).
+- Release workflow: `.github/workflows/release.yml` ships the macOS arm64
+  DMG, updater archive and signature, portable `bracketeer.exe`, single-file
+  `bracketeer.html`, `latest.json` and `SHA256SUMS.txt`. Only macOS is in the
+  updater feed. Release-notes pushes on `main` publish after the full tests
+  and native builds; manual dispatch defaults to a dry run. See
+  [Automatic releases](developing.md#automatic-releases).
 - Update endpoint: `https://github.com/duserzym/bracketeer/releases/latest/download/latest.json`.
 - Settings: `localStorage['bracketeer.updates']` holds the automatic-download
   switch, last check, `lastSeenVersion` and saved manifest notes (per computer,
