@@ -64,7 +64,7 @@ test('pointer regrouping preserves ticks; each drop is one Undo and Redo step', 
     }),
   ).toBeChecked();
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
-  expect(await checkedOrder(page)).toEqual(before);
+  await expect.poll(() => checkedOrder(page)).toEqual(before);
   await expect(
     group(page, 'Reference glasses').getByRole('checkbox', {
       name: 'Use 91500',
@@ -150,17 +150,19 @@ test('LTSE first updates rotation numbers, standard counts, automatic numbering 
   await page
     .getByRole('button', { name: 'Generate and review', exact: true })
     .click();
-  const labels = await page
-    .getByRole('grid')
-    .locator('tbody input[aria-label$=" Label"]')
-    .evaluateAll((inputs) =>
-      inputs.map((input) => (input as HTMLInputElement).value),
-    );
-  expect(
-    labels
-      .filter((label) => /^(LTSE|Seiland|91500|PL)_/u.test(label))
-      .slice(0, 2),
-  ).toEqual(['LTSE_43', 'LTSE_44']);
+  await expect
+    .poll(async () => {
+      const labels = await page
+        .getByRole('grid')
+        .locator('tbody input[aria-label$=" Label"]')
+        .evaluateAll((inputs) =>
+          inputs.map((input) => (input as HTMLInputElement).value),
+        );
+      return labels
+        .filter((label) => /^(LTSE|Seiland|91500|PL)_/u.test(label))
+        .slice(0, 2);
+    })
+    .toEqual(['LTSE_43', 'LTSE_44']);
 });
 
 test('bringing GJ1 into Primary selects it and leaves S513 as an unticked candidate; moving it out requires a replacement', async ({
@@ -310,12 +312,9 @@ test('keyboard pickup, position announcements, cross-group drop and cancellation
     'Seiland, Secondaries, position 2 of 10',
   );
   await page.keyboard.press('Enter');
-  expect(await checkedOrder(page)).toEqual([
-    'Use 91500',
-    'Use Seiland',
-    'Use PL',
-    'Use LTSE',
-  ]);
+  await expect
+    .poll(() => checkedOrder(page))
+    .toEqual(['Use 91500', 'Use Seiland', 'Use PL', 'Use LTSE']);
   await expect(handle(page, 'Seiland')).toBeFocused();
   await page.keyboard.press('Enter');
   await page.keyboard.press('ArrowUp');

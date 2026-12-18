@@ -219,19 +219,21 @@ test('zircon and apatite sessions draw their own standards and share the glasses
     .getByRole('button', { name: 'Generate and review', exact: true })
     .click();
   await page.getByRole('button', { name: 'Session 2', exact: true }).click();
-  const labels = await page
-    .getByRole('grid')
-    .locator('tbody input[aria-label$=" Label"]')
-    .evaluateAll((inputs) =>
-      inputs.map((input) => (input as HTMLInputElement).value),
-    );
-  expect(labels.length).toBeGreaterThan(20);
-  expect(labels.some((label) => label.startsWith('MAD_'))).toBe(true);
-  expect(labels.some((label) => label.startsWith('NIST610_'))).toBe(true);
-  expect(labels.some((label) => label.startsWith('NIST612_'))).toBe(true);
-  expect(
-    labels.every((label) => /^(A|MAD|NIST610|NIST612)_/u.test(label)),
-  ).toBe(true);
+  await expect(async () => {
+    const labels = await page
+      .getByRole('grid')
+      .locator('tbody input[aria-label$=" Label"]')
+      .evaluateAll((inputs) =>
+        inputs.map((input) => (input as HTMLInputElement).value),
+      );
+    expect(labels.length).toBeGreaterThan(20);
+    expect(labels.some((label) => label.startsWith('MAD_'))).toBe(true);
+    expect(labels.some((label) => label.startsWith('NIST610_'))).toBe(true);
+    expect(labels.some((label) => label.startsWith('NIST612_'))).toBe(true);
+    expect(
+      labels.every((label) => /^(A|MAD|NIST610|NIST612)_/u.test(label)),
+    ).toBe(true);
+  }).toPass({ timeout: 5000 });
   await expect(page.getByTestId('warnings')).toHaveText('No warnings');
   await page.getByRole('button', { name: '1 Mineral', exact: true }).click();
   await expect(

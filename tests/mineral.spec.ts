@@ -212,11 +212,13 @@ test('checked secondary order, group changes and Restore list persist in the cat
   await page.getByRole('radio', { name: 'Zircon', exact: true }).click();
   await page.getByRole('button', { name: 'Move PL up', exact: true }).click();
   const group = page.getByRole('region', { name: 'Secondaries', exact: true });
-  expect(
-    await group
-      .locator('input[type="checkbox"]:checked')
-      .evaluateAll((els) => els.map((el) => el.getAttribute('aria-label'))),
-  ).toEqual(['Use Seiland', 'Use PL', 'Use 91500', 'Use LTSE']);
+  await expect
+    .poll(() =>
+      group
+        .locator('input[type="checkbox"]:checked')
+        .evaluateAll((els) => els.map((el) => el.getAttribute('aria-label'))),
+    )
+    .toEqual(['Use Seiland', 'Use PL', 'Use 91500', 'Use LTSE']);
   await page
     .getByRole('textbox', { name: 'Rename PL', exact: true })
     .fill('Lab PL');
