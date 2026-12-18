@@ -144,7 +144,7 @@ jobs:
           node -e 'require("node:fs").writeFileSync(process.env.RUNNER_TEMP + "/bracketeer-signing.json", JSON.stringify({bundle:{createUpdaterArtifacts:Boolean(process.env.TAURI_SIGNING_PRIVATE_KEY),macOS:{signingIdentity:process.env.SIGNING_IDENTITY}}}))'
           make icons
           pnpm build:desktop
-          cargo tauri build --bundles app,dmg --config src-tauri/tauri.release.conf.json --config "$RUNNER_TEMP/bracketeer-signing.json"
+          tauri build --bundles app,dmg --config src-tauri/tauri.release.conf.json --config "$RUNNER_TEMP/bracketeer-signing.json"
           if test -z "$TAURI_SIGNING_PRIVATE_KEY"; then
             tar -czf 'src-tauri/target/release/bundle/macos/bracketeer.app.tar.gz' -C src-tauri/target/release/bundle/macos 'bracketeer.app'
           fi
@@ -203,11 +203,11 @@ jobs:
       - name: Native portable executable (no installer or Windows updater)
         run: |
           set -euo pipefail
-          cargo tauri icon src-tauri/assets-icon.svg -o src-tauri/icons
+          tauri icon src-tauri/assets-icon.svg -o src-tauri/icons
           rm -rf src-tauri/icons/android src-tauri/icons/ios
           touch src-tauri/build.rs
           pnpm build:desktop
-          cargo tauri build --no-bundle
+          tauri build --no-bundle
           mkdir -p release-dist
           cp src-tauri/target/release/bracketeer.exe release-dist/bracketeer.exe
           node -e 'const {statSync}=require("node:fs"); if(statSync("release-dist/bracketeer.exe").size >= 50000000) throw new Error("Windows executable exceeds 50 MB budget")'
